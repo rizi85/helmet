@@ -4,7 +4,7 @@
 # Usage:
 #   log_read.sh                       # all events, all hosts, sorted by ts
 #   log_read.sh --tail 20             # last N merged events
-#   log_read.sh --host Mac-mini       # filter by hostname
+#   log_read.sh --host <hostname>      # filter by hostname (e.g. $(hostname -s))
 #   log_read.sh --type daily_note_created  # filter by event_type
 #   log_read.sh --since 2026-05-01    # events at or after this date (UTC)
 #   log_read.sh --until 2026-05-31    # events at or before this date (UTC)

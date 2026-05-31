@@ -194,8 +194,9 @@ done
 
 UID_VAL="$(id -u)"
 echo ""
-echo "════════════════════════���═════════════════════════════════════"
-echo "  RUN THESE COMMANDS ON THE AUTOMATION HOST ONLY (Mac-mini)"
+CURRENT_HOST="$(hostname -s)"
+echo "══════════════════════════════════════════════════════════════"
+echo "  RUN THESE COMMANDS ON THE AUTOMATION HOST ONLY (${CURRENT_HOST})"
 echo "══════════════════════════════════════════════════════════════"
 echo ""
 echo "# Load (start scheduling):"
@@ -213,6 +214,6 @@ for label in com.helmet.daily com.helmet.weekly com.helmet.monthly; do
     echo "  launchctl print gui/${UID_VAL}/${label}"
 done
 echo ""
-echo "NOTE: Do NOT run 'launchctl bootstrap' on any machine other than Mac-mini."
+echo "NOTE: Do NOT run 'launchctl bootstrap' on any machine other than your designated automation host (${CURRENT_HOST})."
 echo "NOTE: Claude Code uses your Claude.ai session (~/.claude/) — no API key required."
 echo "NOTE: Regenerate these plists after moving the vault to its final iCloud path."
