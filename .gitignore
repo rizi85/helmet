@@ -1,0 +1,27 @@
+# Obsidian — machine-specific workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Inbox contents (personal documents — not versioned; directory tracked via .gitkeep)
+00 - Inbox/*
+!00 - Inbox/.gitkeep
+
+# Live log files (machine-specific; directory tracked via .gitkeep)
+logging/*.jsonl
+logging/*.out
+logging/*.log
+logging/com.helmet.*.out
+logging/archive/*.gz
+!logging/archive/.gitkeep
+
+# Local Claude settings (machine-specific overrides, must not sync secrets)
+.claude/settings.local.json
+
+# Scratch / temp
+*.bak
+*.tmp
+*.swp
