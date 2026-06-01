@@ -190,12 +190,12 @@ fi
 echo ""
 echo "[ Scripts ]"
 key_scripts=(
+  "helm.sh"
   "scripts/log_event.sh"
   "scripts/log_read.sh"
   "scripts/log_rotate.sh"
   "scripts/ocr.sh"
   "scripts/extract_fields.py"
-  "scripts/install.sh"
   "scripts/generate_plists.sh"
   "scripts/launchd_daily.sh"
   "scripts/launchd_weekly.sh"

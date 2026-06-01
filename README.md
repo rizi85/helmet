@@ -132,70 +132,45 @@ vault/
 
 Especially: enable FileVault and iCloud ADP before putting anything sensitive in the vault.
 
-### Step 2 — Clone into iCloud Drive
+### Step 2 — Clone the repository
 
 ```bash
-# Replace the path with your preferred iCloud folder name
-VAULT=~/Library/Mobile\ Documents/com~apple~CloudDocs/Helm
-git clone https://github.com/rizi85/helmet "$VAULT"
-cd "$VAULT"
+# Recommended: clone directly into iCloud Drive
+git clone https://github.com/rizi85/helmet \
+  ~/Library/Mobile\ Documents/com~apple~CloudDocs/Helm
 ```
 
-> **Testing without iCloud?** Clone anywhere — `git clone https://github.com/rizi85/helmet ~/helmet` — and move it into iCloud later. Re-run `generate_plists.sh` after the move.
+> **Testing without iCloud?** Clone anywhere — the install wizard will ask where to put the vault and handle moving it for you.
 
-### Step 3 — Run the installer
+### Step 3 — Run the Helmet Engine
 
 ```bash
-bash scripts/install.sh
+cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/Helm
+bash helm.sh install
 ```
 
-The installer will:
-- Check and offer to install missing tools (`rg`, `jq`, `ocrmypdf`, `tesseract`)
-- Prompt for your Projects and Areas to seed the folder structure
-- Print the exact Keychain commands for any connector secrets (you paste them yourself)
-- Print the `launchctl` commands for the automation host
+The guided wizard will walk you through every step interactively:
 
-### Step 4 — Open in Obsidian
+| Step | What happens |
+|---|---|
+| System check | Verifies macOS, FileVault, reminds you about iCloud ADP |
+| Tools | Checks `rg`, `jq`, `ocrmypdf`, `tesseract`, `claude` — offers to install any that are missing |
+| Vault location | Choose iCloud Drive (recommended), home folder, or a custom path |
+| Projects & Areas | Seed your PARA structure with your own project and area names |
+| Obsidian | Opens the vault in Obsidian so wikilink settings take effect |
+| Schedules | Sets up `launchd` agents on the automation host (one machine only) |
+| Verify | Runs 55 automated checks to confirm everything is working |
 
-1. Open Obsidian → **Open folder as vault** → select the vault root
-2. Obsidian will reload and pick up `.obsidian/app.json` (wikilink format)
-3. Install the **Templater** plugin if you want template auto-fill in Obsidian itself (optional — the `/daily-note` skill handles generation headlessly)
+> **Not sure what to answer?** Press Enter at any prompt to accept the recommended default.
 
-### Step 5 — Generate and load launchd agents (automation host only)
-
-Run this **only on the Mac that will run scheduled jobs** (one machine, one writer):
+### Step 4 — Check the system at any time
 
 ```bash
-bash scripts/generate_plists.sh
+bash helm.sh verify      # 55-point health check
+bash helm.sh status      # vault location, schedules, recent activity
+bash helm.sh logs        # view the event log
+bash helm.sh help        # all available commands
 ```
-
-Then load the agents:
-
-```bash
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.helmet.daily.plist
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.helmet.weekly.plist
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.helmet.monthly.plist
-```
-
-Verify they are scheduled:
-
-```bash
-launchctl print gui/$(id -u)/com.helmet.daily
-```
-
-> **Do not load these on your laptop or any secondary machine.** iCloud is not merge-safe; concurrent scheduled writes cause conflicts.
-
-### Step 6 — Pin the vault offline
-
-In Finder, right-click the vault folder → **Keep Downloaded**. This prevents iCloud from evicting files, which would break `rg` and the headless jobs.
-
-### Step 7 — Verify everything
-
-```bash
-bash scripts/verify.sh
-```
-
-All 55 checks should pass. The output tells you exactly what needs attention if anything fails.
 
 ---
 
@@ -232,11 +207,11 @@ Headless jobs (if launchd is loaded) run `/daily-note` at 06:00, `/weekly-review
 ### Viewing logs
 
 ```bash
-bash scripts/log_read.sh                       # all events, all hosts, sorted
-bash scripts/log_read.sh --tail 20             # last 20 events
-bash scripts/log_read.sh --security            # security gate log with hash-chain
-bash scripts/log_read.sh --type launchd_done   # filter by event type
-bash scripts/log_read.sh --since 2026-05-01    # from a date
+bash helm.sh logs                       # all events, all hosts, sorted
+bash helm.sh logs --tail 20             # last 20 events
+bash helm.sh logs --security            # security gate log with hash-chain
+bash helm.sh logs --type launchd_done   # filter by event type
+bash helm.sh logs --since 2026-05-01    # from a date
 ```
 
 ---
